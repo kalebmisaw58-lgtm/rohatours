@@ -179,7 +179,7 @@ export default async function DestinationDetailPage({ params }) {
                         </div>
 
                         <Link
-                            href="/#booking"
+                            href={`/#booking?pkg=${encodeURIComponent(dest.name)}`}
                             className="w-full btn-gold py-4 rounded-xl font-bold uppercase tracking-widest text-xs text-center block shadow-lg hover:shadow-xl transition"
                         >
                             Book This Expedition

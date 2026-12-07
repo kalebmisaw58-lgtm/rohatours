@@ -20,6 +20,12 @@ export default function StaffPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [dateFilter, setDateFilter] = useState('all');
 
+    // Messages inbox state
+    const [messages, setMessages] = useState([]);
+    const [loadingMessages, setLoadingMessages] = useState(false);
+    const [activeTab, setActiveTab] = useState('bookings'); // 'bookings' | 'messages'
+    const [expandedMessage, setExpandedMessage] = useState(null);
+
     // Inactivity warning banner
     const [showWarnBanner, setShowWarnBanner] = useState(false);
 
@@ -78,14 +84,46 @@ export default function StaffPage() {
         }
     }, []);
 
+    const loadMessages = useCallback(async () => {
+        setLoadingMessages(true);
+        try {
+            const token = sessionStorage.getItem('staff_token') || '';
+            const res = await fetch('/api/messages', {
+                headers: { 'X-Staff-Token': token },
+            });
+            const data = await res.json();
+            setMessages(Array.isArray(data) ? data : []);
+        } catch (err) {
+            console.error('Failed to load messages:', err);
+            setMessages([]);
+        } finally {
+            setLoadingMessages(false);
+        }
+    }, []);
+
+    const markMessageRead = async (id) => {
+        try {
+            const token = sessionStorage.getItem('staff_token') || '';
+            await fetch('/api/messages', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'X-Staff-Token': token },
+                body: JSON.stringify({ id }),
+            });
+            setMessages(prev => prev.map(m => m._id === id ? { ...m, read: true } : m));
+        } catch (err) {
+            console.error('Failed to mark message read:', err);
+        }
+    };
+
     useEffect(() => {
         if (sessionStorage.getItem(SESSION_KEY) === 'true') {
             setIsLoggedIn(true);
             setStaffEmail(sessionStorage.getItem('staff_email') || '');
             loadBookings();
+            loadMessages();
             resetInactivityTimer();
         }
-    }, [loadBookings, resetInactivityTimer]);
+    }, [loadBookings, loadMessages, resetInactivityTimer]);
 
     useEffect(() => {
         const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
@@ -120,11 +158,13 @@ export default function StaffPage() {
 
             sessionStorage.setItem(SESSION_KEY, 'true');
             sessionStorage.setItem('staff_email', email.trim());
-            sessionStorage.setItem('staff_token', password);
+            // Store the signed session token returned by the server — never the raw password
+            sessionStorage.setItem('staff_token', data.token);
 
             setIsLoggedIn(true);
             setStaffEmail(email.trim());
             loadBookings();
+            loadMessages();
             resetInactivityTimer();
         } catch (err) {
             setLoginError(err.message);
@@ -316,7 +356,7 @@ export default function StaffPage() {
                         <div className="flex items-center gap-4">
                             <span className="text-xs text-slate-400 hidden md:block">{staffEmail}</span>
                             <button
-                                onClick={loadBookings}
+                                onClick={() => { loadBookings(); loadMessages(); }}
                                 className="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-[#C5A059] transition"
                             >
                                 <i className="fas fa-sync-alt mr-1"></i> Refresh
@@ -351,7 +391,44 @@ export default function StaffPage() {
                             </div>
                         </div>
 
-                        {/* Filter & Search Bar */}
+                        {/* Tab Strip */}
+                        <div className="flex gap-2 mb-8 border-b border-stone-200">
+                            <button
+                                onClick={() => setActiveTab('bookings')}
+                                className={`px-5 py-3 text-sm font-bold uppercase tracking-widest border-b-2 transition -mb-px ${
+                                    activeTab === 'bookings'
+                                        ? 'border-[#C5A059] text-[#1B3022]'
+                                        : 'border-transparent text-slate-400 hover:text-slate-600'
+                                }`}
+                            >
+                                <i className="fas fa-calendar-check mr-2"></i>
+                                Bookings
+                                {stats.pending > 0 && (
+                                    <span className="ml-2 bg-yellow-500 text-white text-[10px] font-bold rounded-full px-2 py-0.5">
+                                        {stats.pending}
+                                    </span>
+                                )}
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('messages')}
+                                className={`px-5 py-3 text-sm font-bold uppercase tracking-widest border-b-2 transition -mb-px ${
+                                    activeTab === 'messages'
+                                        ? 'border-[#C5A059] text-[#1B3022]'
+                                        : 'border-transparent text-slate-400 hover:text-slate-600'
+                                }`}
+                            >
+                                <i className="fas fa-envelope mr-2"></i>
+                                Messages
+                                {messages.filter(m => !m.read).length > 0 && (
+                                    <span className="ml-2 bg-red-500 text-white text-[10px] font-bold rounded-full px-2 py-0.5">
+                                        {messages.filter(m => !m.read).length}
+                                    </span>
+                                )}
+                            </button>
+                        </div>
+
+                        {/* ── BOOKINGS TAB ── */}
+                        {activeTab === 'bookings' && (<>
                         <div className="bg-white rounded-2xl border border-stone-200 p-4 mb-6 shadow-sm flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
                             {/* Filter Tabs & Date Filter */}
                             <div className="flex gap-2 flex-wrap items-center">
@@ -481,6 +558,92 @@ export default function StaffPage() {
                                         </div>
                                     );
                                 })}
+                            </div>
+                        )}
+                        </>)}
+
+                        {/* ── MESSAGES TAB ── */}
+                        {activeTab === 'messages' && (
+                            <div>
+                                {loadingMessages ? (
+                                    <div className="text-center py-16 text-slate-400 text-sm">Loading messages...</div>
+                                ) : messages.length === 0 ? (
+                                    <div className="text-center py-16 text-slate-400 text-sm">
+                                        <i className="fas fa-inbox text-4xl mb-4 block text-stone-300"></i>
+                                        No contact messages yet.
+                                    </div>
+                                ) : (
+                                    <div className="space-y-3">
+                                        {messages.map((m) => {
+                                            const isExpanded = expandedMessage === m._id;
+                                            const date = m.createdAt ? new Date(m.createdAt).toLocaleString() : '—';
+                                            return (
+                                                <div
+                                                    key={m._id}
+                                                    className={`bg-white rounded-2xl border p-5 transition ${
+                                                        m.read ? 'border-stone-200' : 'border-[#C5A059]/50 shadow-sm'
+                                                    }`}
+                                                >
+                                                    <div
+                                                        className="flex items-start justify-between gap-4 cursor-pointer"
+                                                        onClick={() => {
+                                                            setExpandedMessage(isExpanded ? null : m._id);
+                                                            if (!m.read) markMessageRead(m._id);
+                                                        }}
+                                                    >
+                                                        <div className="flex items-center gap-3 min-w-0">
+                                                            {!m.read && (
+                                                                <span className="w-2 h-2 rounded-full bg-[#C5A059] flex-shrink-0"></span>
+                                                            )}
+                                                            <div className="min-w-0">
+                                                                <p className={`text-sm font-bold truncate ${m.read ? 'text-slate-600' : 'text-[#1B3022]'}`}>
+                                                                    {m.name}
+                                                                    <span className="font-normal text-slate-400 ml-2 text-xs">&lt;{m.email}&gt;</span>
+                                                                </p>
+                                                                <p className="text-xs text-slate-500 truncate">{m.subject || 'General Inquiry'}</p>
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex items-center gap-3 flex-shrink-0">
+                                                            <span className="text-xs text-slate-400 hidden sm:block">{date}</span>
+                                                            <i className={`fas fa-chevron-${isExpanded ? 'up' : 'down'} text-slate-400 text-xs`}></i>
+                                                        </div>
+                                                    </div>
+
+                                                    {isExpanded && (
+                                                        <div className="mt-4 pt-4 border-t border-stone-100">
+                                                            {m.phone && (
+                                                                <p className="text-xs text-slate-500 mb-2">
+                                                                    <i className="fas fa-phone mr-1 text-slate-400"></i> {m.phone}
+                                                                </p>
+                                                            )}
+                                                            <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-stone-50 rounded-xl p-4">
+                                                                {m.message}
+                                                            </p>
+                                                            <div className="flex gap-2 mt-4">
+                                                                <a
+                                                                    href={`mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject || 'Your Inquiry')}`}
+                                                                    className="flex-1 text-center bg-[#1B3022] text-white py-2 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-[#2a4a34] transition"
+                                                                >
+                                                                    <i className="fas fa-reply mr-1"></i> Reply via Email
+                                                                </a>
+                                                                {m.phone && (
+                                                                    <a
+                                                                        href={`https://wa.me/${m.phone.replace(/\D/g, '')}`}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        className="px-4 py-2 rounded-xl bg-green-500 text-white text-xs font-bold uppercase tracking-widest hover:bg-green-600 transition"
+                                                                    >
+                                                                        <i className="fab fa-whatsapp mr-1"></i> WhatsApp
+                                                                    </a>
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>

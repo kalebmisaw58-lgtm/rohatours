@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
+import { sendContactAlert } from '@/lib/email';
 
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://rohatours.vercel.app';
 
@@ -33,8 +34,7 @@ export async function POST(request) {
             return setCorsHeaders(res);
         }
 
-        const { db } = await connectToDatabase();
-        await db.collection('messages').insertOne({
+        const newMessage = {
             name: name.trim(),
             email: email.toLowerCase().trim(),
             phone: phone || '',
@@ -42,7 +42,13 @@ export async function POST(request) {
             message: message.trim(),
             read: false,
             createdAt: new Date(),
-        });
+        };
+
+        const { db } = await connectToDatabase();
+        await db.collection('messages').insertOne(newMessage);
+
+        // Notify staff asynchronously — doesn't block the response
+        sendContactAlert(newMessage).catch(err => console.error('Contact alert email error:', err));
 
         const res = NextResponse.json({ success: true, message: 'Message received' }, { status: 201 });
         return setCorsHeaders(res);

@@ -47,6 +47,7 @@ const FESTIVAL_LIST = [
     { key: 'Timkat', date: 'Jan 19–20', emoji: '✝️', fullName: 'Timkat — Epiphany' },
     { key: 'Genna', date: 'Jan 7', emoji: '⛪', fullName: 'Genna (Ethiopian Christmas)' },
     { key: 'Meskel', date: 'Sep 27', emoji: '🔥', fullName: 'Meskel Festival' },
+    { key: 'Enkutatash', date: 'Sep 11', emoji: '🌼', fullName: 'Enkutatash — Ethiopian New Year' },
     { key: 'Irreecha', date: 'Oct (1st Sun)', emoji: '🌿', fullName: 'Irreecha Festival' },
     { key: 'Ashenda', date: 'August', emoji: '💃', fullName: 'Ashenda Festival' },
 ];
@@ -134,10 +135,13 @@ export default function HomePage() {
     // Hash routing handling
     useEffect(() => {
         const updateRoute = () => {
-            const hash = window.location.hash.substring(1) || 'landing';
+            // Parse both the hash and any query string that precedes it
+            // URLs from detail pages look like: /#booking?pkg=Timkat+%E2%80%94+Epiphany
+            const fullHash = window.location.hash.substring(1) || 'landing'; // e.g. "booking?pkg=Timkat"
+            const [hashPath, hashQuery] = fullHash.split('?');
             setMobileMenuOpen(false);
 
-            if (hash === 'gallery-section') {
+            if (hashPath === 'gallery-section') {
                 setCurrentPage('landing');
                 setTimeout(() => {
                     const el = document.getElementById('gallery-section');
@@ -147,18 +151,24 @@ export default function HomePage() {
             }
 
             const validPages = ['landing', 'about', 'destinations', 'festivals', 'dashboard', 'booking', 'privacy', 'terms'];
-            const target = validPages.includes(hash) ? hash : 'landing';
+            const target = validPages.includes(hashPath) ? hashPath : 'landing';
             setCurrentPage(target);
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             const meta = pageMeta[target] || pageMeta.landing;
             document.title = meta.title;
 
-            // When navigating to booking, check pending package
-            if (target === 'booking' && window._pendingPackage) {
-                setSelectedPackage(window._pendingPackage);
+            // When navigating to booking, resolve package from query param OR window global
+            if (target === 'booking') {
+                const queryPkg = hashQuery
+                    ? new URLSearchParams(hashQuery).get('pkg')
+                    : null;
+                const pkg = queryPkg || window._pendingPackage || null;
+                if (pkg) {
+                    setSelectedPackage(pkg);
+                    setBookingSuccess(false);
+                }
                 window._pendingPackage = null;
-                setBookingSuccess(false);
             }
 
             // When navigating to dashboard, load stored trips if present
@@ -619,14 +629,7 @@ export default function HomePage() {
                                                 className="flex-shrink-0 px-2"
                                                 style={{ width: `${100 / visibleSlides}%` }}
                                             >
-                                                <img
-                                                    src={img.src}
-                                                    alt={img.alt}
-                                                    className="w-full h-80 object-cover rounded-2xl cursor-pointer hover:opacity-95 transition"
-                                                    loading="lazy"
-                                                    onClick={() => setLightboxSrc(img.src)}
-                                                />
-                                                <div className="relative w-full h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                                                <div className="relative w-full h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md" onClick={() => setLightboxSrc(img.src)}>
                                                     <Image
                                                         src={img.src}
                                                         alt={img.alt}
@@ -634,7 +637,6 @@ export default function HomePage() {
                                                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                                         style={{ objectFit: 'cover', objectPosition: 'center' }}
                                                         className="hover:opacity-95 transition-all duration-700 hover:scale-105"
-                                                        onClick={() => setLightboxSrc(img.src)}
                                                     />
                                                 </div>
                                             </div>
@@ -740,8 +742,6 @@ export default function HomePage() {
                                                 fill
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                                 className="object-cover group-hover:scale-110 transition duration-700"
-                                                style={{ objectFit: 'cover', objectPosition: 'center' }}
-                                                className="group-hover:scale-110 transition duration-700"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
                                             <div className="absolute top-4 right-4 z-10">
@@ -787,8 +787,6 @@ export default function HomePage() {
                                                     fill
                                                     sizes="(max-width: 768px) 100vw, 33vw"
                                                     className="object-cover hover:scale-105 transition duration-700"
-                                                    style={{ objectFit: 'cover', objectPosition: 'center' }}
-                                                    className="hover:scale-105 transition duration-700"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                                                 <div className="absolute top-4 left-4 bg-[#C5A059] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full z-10">{item.date}</div>
@@ -1565,7 +1563,7 @@ export default function HomePage() {
                                         <i className="fab fa-whatsapp text-base"></i>
                                     </a>
                                     <a
-                                        href="https://www.facebook.com"
+                                        href="https://www.facebook.com/iconicethiopiatours"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Facebook"
@@ -1575,7 +1573,7 @@ export default function HomePage() {
                                         <i className="fab fa-facebook-f text-base"></i>
                                     </a>
                                     <a
-                                        href="https://www.tiktok.com"
+                                        href="https://www.tiktok.com/@iconicethiopia"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="TikTok"
@@ -1585,7 +1583,7 @@ export default function HomePage() {
                                         <i className="fab fa-tiktok text-base"></i>
                                     </a>
                                     <a
-                                        href="https://www.youtube.com"
+                                        href="https://www.youtube.com/@iconicethiopiatours"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="YouTube"
@@ -1605,7 +1603,7 @@ export default function HomePage() {
                                         <i className="fab fa-telegram-plane text-base"></i>
                                     </a>
                                     <a
-                                        href="https://www.tripadvisor.com"
+                                        href="https://www.tripadvisor.com/Profile/IconicEthiopiaTours"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="TripAdvisor"
@@ -1615,7 +1613,7 @@ export default function HomePage() {
                                         <i className="fab fa-tripadvisor text-base"></i>
                                     </a>
                                     <a
-                                        href="https://x.com"
+                                        href="https://x.com/iconicethiopia"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="X / Twitter"
@@ -1625,7 +1623,7 @@ export default function HomePage() {
                                         <i className="fab fa-twitter text-base"></i>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com"
+                                        href="https://www.linkedin.com/company/iconic-ethiopia-tours"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="LinkedIn"
@@ -1712,31 +1710,31 @@ export default function HomePage() {
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#FE2C55] transition group">
+                                    <a href="https://www.tiktok.com/@iconicethiopia" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#FE2C55] transition group">
                                         <i className="fab fa-tiktok text-[#FE2C55] w-4"></i>
                                         <span>TikTok <span className="text-slate-500 group-hover:text-slate-300">@iconicethiopia</span></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#FF0000] transition group">
+                                    <a href="https://www.youtube.com/@iconicethiopiatours" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#FF0000] transition group">
                                         <i className="fab fa-youtube text-[#FF0000] w-4"></i>
                                         <span>YouTube <span className="text-slate-500 group-hover:text-slate-300">Iconic Ethiopia Expeditions</span></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://www.tripadvisor.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#00AF87] transition group">
+                                    <a href="https://www.tripadvisor.com/Profile/IconicEthiopiaTours" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#00AF87] transition group">
                                         <i className="fab fa-tripadvisor text-[#00AF87] w-4"></i>
                                         <span>TripAdvisor <span className="text-slate-500 group-hover:text-slate-300">Verified Reviews</span></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#1877F2] transition group">
+                                    <a href="https://www.facebook.com/iconicethiopiatours" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#1877F2] transition group">
                                         <i className="fab fa-facebook-f text-[#1877F2] w-4"></i>
                                         <span>Facebook <span className="text-slate-500 group-hover:text-slate-300">Iconic Ethiopia Tours Official</span></span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#C5A059] transition group">
+                                    <a href="https://x.com/iconicethiopia" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-[#C5A059] transition group">
                                         <i className="fab fa-twitter text-[#C5A059] w-4"></i>
                                         <span>X (Twitter) <span className="text-slate-500 group-hover:text-slate-300">@iconicethiopia</span></span>
                                     </a>

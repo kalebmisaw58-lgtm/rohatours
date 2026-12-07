@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import { connectToDatabase } from '@/lib/mongodb';
 import { sendBookingStatusUpdate } from '@/lib/email';
+import { isStaffAuthorized } from '@/lib/auth';
 
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://rohatours.vercel.app';
 const VALID_STATUSES = ['pending', 'confirmed', 'cancelled'];
@@ -19,10 +20,7 @@ export async function OPTIONS() {
 }
 
 export async function PATCH(request) {
-    const token = request.headers.get('x-staff-token');
-    const staffToken = process.env.STAFF_PASSWORD;
-
-    if (!token || !staffToken || token !== staffToken) {
+    if (!isStaffAuthorized(request)) {
         const res = NextResponse.json({ success: false, message: 'Unauthorized.' }, { status: 401 });
         return setCorsHeaders(res);
     }

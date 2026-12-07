@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import { sendBookingConfirmation, sendStaffBookingAlert } from '@/lib/email';
+import { isStaffAuthorized } from '@/lib/auth';
 
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://rohatours.vercel.app';
 
@@ -19,14 +20,12 @@ export async function OPTIONS() {
 export async function GET(request) {
     try {
         const { searchParams } = new URL(request.url);
-        const token = request.headers.get('x-staff-token');
-        const staffToken = process.env.STAFF_PASSWORD;
 
         const { db } = await connectToDatabase();
         const bookings = db.collection('bookings');
 
         // If staff token matches, return all bookings
-        if (token && staffToken && token === staffToken) {
+        if (isStaffAuthorized(request)) {
             const allBookings = await bookings.find({}).sort({ createdAt: -1 }).limit(500).toArray();
             const res = NextResponse.json(allBookings, { status: 200 });
             return setCorsHeaders(res);
