@@ -28,28 +28,28 @@ const SLIDE_IMAGES = [
 ];
 
 const DESTINATION_LIST = [
-    { key: 'Lalibela Churches', tag: '3 Days • Spiritual Marvel', icon: '⛪' },
-    { key: 'Gondar Castles', tag: '2 Days • Royal History', icon: '🏰' },
-    { key: 'Danakil Adventure', tag: '4 Days • Geological Wonder', icon: '🌋' },
-    { key: 'Axum Monuments', tag: '2 Days • Ancient Civilization', icon: '🗿' },
-    { key: 'Omo Valley Tribes', tag: '5 Days • Cultural Immersion', icon: '🪘' },
-    { key: 'Simien Mountains', tag: '4 Days • Highland Trek', icon: '🏔️' },
-    { key: 'Lake Langano', tag: '2 Days • Lakeside Retreat', icon: '🏖️' },
-    { key: 'Hawassa', tag: '2 Days • Lakeside City', icon: '🐟' },
-    { key: 'Bale Mountains', tag: '3 Days • Wildlife Safari', icon: '🐺' },
-    { key: 'Entoto Park', tag: 'Half Day • Nature Escape', icon: '🌲' },
-    { key: 'Addis Ababa City Tour', tag: '1 Day • Urban Discovery', icon: '🏙️' },
-    { key: 'Lake Tana & Tis Abay Fall', tag: '2 Days • Sacred Waters', icon: '💧' },
-    { key: 'Debre Libanos Monastery', tag: '1 Day • Spiritual Journey', icon: '⛪' },
+    { key: 'Lalibela Churches', tag: '3 Days � Spiritual Marvel', icon: '?' },
+    { key: 'Gondar Castles', tag: '2 Days � Royal History', icon: '??' },
+    { key: 'Danakil Adventure', tag: '4 Days � Geological Wonder', icon: '??' },
+    { key: 'Axum Monuments', tag: '2 Days � Ancient Civilization', icon: '??' },
+    { key: 'Omo Valley Tribes', tag: '5 Days � Cultural Immersion', icon: '??' },
+    { key: 'Simien Mountains', tag: '4 Days � Highland Trek', icon: '???' },
+    { key: 'Lake Langano', tag: '2 Days � Lakeside Retreat', icon: '???' },
+    { key: 'Hawassa', tag: '2 Days � Lakeside City', icon: '??' },
+    { key: 'Bale Mountains', tag: '3 Days � Wildlife Safari', icon: '??' },
+    { key: 'Entoto Park', tag: 'Half Day � Nature Escape', icon: '??' },
+    { key: 'Addis Ababa City Tour', tag: '1 Day � Urban Discovery', icon: '???' },
+    { key: 'Lake Tana & Tis Abay Fall', tag: '2 Days � Sacred Waters', icon: '??' },
+    { key: 'Debre Libanos Monastery', tag: '1 Day � Spiritual Journey', icon: '?' },
 ];
 
 const FESTIVAL_LIST = [
-    { key: 'Timkat', date: 'Jan 19–20', emoji: '✝️', fullName: 'Timkat — Epiphany' },
-    { key: 'Genna', date: 'Jan 7', emoji: '⛪', fullName: 'Genna (Ethiopian Christmas)' },
-    { key: 'Meskel', date: 'Sep 27', emoji: '🔥', fullName: 'Meskel Festival' },
-    { key: 'Enkutatash', date: 'Sep 11', emoji: '🌼', fullName: 'Enkutatash — Ethiopian New Year' },
-    { key: 'Irreecha', date: 'Oct (1st Sun)', emoji: '🌿', fullName: 'Irreecha Festival' },
-    { key: 'Ashenda', date: 'August', emoji: '💃', fullName: 'Ashenda Festival' },
+    { key: 'Timkat', date: 'Jan 19�20', emoji: '??', fullName: 'Timkat � Epiphany' },
+    { key: 'Genna', date: 'Jan 7', emoji: '?', fullName: 'Genna (Ethiopian Christmas)' },
+    { key: 'Meskel', date: 'Sep 27', emoji: '??', fullName: 'Meskel Festival' },
+    { key: 'Enkutatash', date: 'Sep 11', emoji: '??', fullName: 'Enkutatash � Ethiopian New Year' },
+    { key: 'Irreecha', date: 'Oct (1st Sun)', emoji: '??', fullName: 'Irreecha Festival' },
+    { key: 'Ashenda', date: 'August', emoji: '??', fullName: 'Ashenda Festival' },
 ];
 
 const HERO_SLIDES = [
@@ -371,14 +371,14 @@ export default function HomePage() {
                         '@graph': [
                             {
                                 '@type': 'TravelAgency',
-                                '@id': 'https://rohatours.vercel.app/#organization',
+                                '@id': 'https://iconicethiopiatour.com/#organization',
                                 'name': 'Iconic Ethiopia Tours',
                                 'description': 'Expert-led private expeditions across Ethiopia. Lalibela, Gondar, Danakil, Omo Valley and beyond.',
-                                'url': 'https://rohatours.vercel.app/',
-                                'logo': 'https://rohatours.vercel.app/Logoo.png',
-                                'image': 'https://rohatours.vercel.app/Timkat Festival.jpg',
+                                'url': 'https://iconicethiopiatour.com/',
+                                'logo': 'https://iconicethiopiatour.com/Logoo.png',
+                                'image': 'https://iconicethiopiatour.com/Timkat Festival.jpg',
                                 'telephone': '+251963575717',
-                                'email': 'expeditions@rohatours.com',
+                                'email': 'info@iconicethiopiatour.com',
                                 'address': {
                                     '@type': 'PostalAddress',
                                     'addressLocality': 'Addis Ababa',
@@ -696,9 +696,9 @@ export default function HomePage() {
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                                 {[
-                                    { icon: 'user-tie', title: 'Private & Exclusive', desc: 'Every expedition is tailored to you — no group tours, no compromises. Your pace, your interests.' },
+                                    { icon: 'user-tie', title: 'Private & Exclusive', desc: 'Every expedition is tailored to you � no group tours, no compromises. Your pace, your interests.' },
                                     { icon: 'map-marked-alt', title: 'Local Expertise', desc: 'Born and raised in Ethiopia, our guides carry ancestral knowledge no guidebook can replicate.' },
-                                    { icon: 'leaf', title: 'Sustainable Travel', desc: 'We travel responsibly — supporting local communities and preserving the environments we explore.' },
+                                    { icon: 'leaf', title: 'Sustainable Travel', desc: 'We travel responsibly � supporting local communities and preserving the environments we explore.' },
                                     { icon: 'headset', title: '24/7 Support', desc: "From first inquiry to final farewell, we're with you every step of the journey." },
                                 ].map((item, idx) => (
                                     <div key={idx} className="text-center p-8 rounded-[28px] border border-stone-200 bg-white hover:border-[#C5A059] hover:shadow-lg transition-all duration-300">
@@ -723,7 +723,7 @@ export default function HomePage() {
                                 <span className="text-[#C5A059] font-bold uppercase tracking-[0.3em] text-sm mb-3 block">Our Destinations</span>
                                 <h2 className="text-4xl font-serif" style={{ color: 'var(--green-deep)' }}>Explore Ethiopia</h2>
                                 <div className="gold-divider"></div>
-                                <p className="text-slate-500 mt-4">From ancient wonders to natural beauty — discover all 13 destinations we offer.</p>
+                                <p className="text-slate-500 mt-4">From ancient wonders to natural beauty � discover all 13 destinations we offer.</p>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {DESTINATION_LIST.map((item, idx) => {
@@ -834,7 +834,7 @@ export default function HomePage() {
                                         <p className="text-white text-[11px] leading-tight">Genna<br /><span className="text-slate-400">&amp; Timkat</span></p>
                                     </div>
                                     <div className="rounded-xl p-3" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                                        <p className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">Feb–Jul</p>
+                                        <p className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">Feb�Jul</p>
                                         <p className="text-slate-500 text-[11px]">Off Season</p>
                                     </div>
                                     <div className="rounded-xl p-3" style={{ background: 'rgba(255,255,255,0.05)' }}>
@@ -850,7 +850,7 @@ export default function HomePage() {
                                         <p className="text-white text-[11px] leading-tight">Irreecha</p>
                                     </div>
                                     <div className="rounded-xl p-3" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                                        <p className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">Nov–Dec</p>
+                                        <p className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">Nov�Dec</p>
                                         <p className="text-slate-500 text-[11px]">Off Season</p>
                                     </div>
                                 </div>
@@ -873,12 +873,12 @@ export default function HomePage() {
                                             <i key={i} className="fas fa-star text-[#C5A059] text-sm"></i>
                                         ))}
                                     </div>
-                                    <p className="text-slate-600 leading-relaxed italic flex-grow">&quot;Mekuanent&apos;s knowledge of Lalibela is unmatched. He took us through passages and stories that no guidebook mentions. Truly a once-in-a-lifetime experience.&quot;</p>
+                                    <p className="text-slate-600 leading-relaxed italic flex-grow">&quot;Mekuanint&apos;s knowledge of Lalibela is unmatched. He took us through passages and stories that no guidebook mentions. Truly a once-in-a-lifetime experience.&quot;</p>
                                     <div className="flex items-center gap-3 mt-6 pt-6 border-t border-stone-100">
                                         <div className="w-10 h-10 rounded-full bg-[#1B3022] flex items-center justify-center text-white font-bold text-sm">S</div>
                                         <div>
                                             <span className="block text-sm font-bold text-[#1B3022]">Sarah M.</span>
-                                            <span className="text-xs text-slate-400">United Kingdom • Lalibela Tour</span>
+                                            <span className="text-xs text-slate-400">United Kingdom � Lalibela Tour</span>
                                         </div>
                                     </div>
                                 </div>
@@ -888,12 +888,12 @@ export default function HomePage() {
                                             <i key={i} className="fas fa-star text-[#C5A059] text-sm"></i>
                                         ))}
                                     </div>
-                                    <p className="text-slate-600 leading-relaxed italic flex-grow">&quot;The Danakil expedition was the most surreal thing I&apos;ve ever done. Everything was perfectly organized — logistics, safety, food. I felt completely taken care of in the most extreme landscape on Earth.&quot;</p>
+                                    <p className="text-slate-600 leading-relaxed italic flex-grow">&quot;The Danakil expedition was the most surreal thing I&apos;ve ever done. Everything was perfectly organized � logistics, safety, food. I felt completely taken care of in the most extreme landscape on Earth.&quot;</p>
                                     <div className="flex items-center gap-3 mt-6 pt-6 border-t border-stone-100">
                                         <div className="w-10 h-10 rounded-full bg-[#1B3022] flex items-center justify-center text-white font-bold text-sm">J</div>
                                         <div>
                                             <span className="block text-sm font-bold text-[#1B3022]">James R.</span>
-                                            <span className="text-xs text-slate-400">United States • Danakil Adventure</span>
+                                            <span className="text-xs text-slate-400">United States � Danakil Adventure</span>
                                         </div>
                                     </div>
                                 </div>
@@ -908,7 +908,7 @@ export default function HomePage() {
                                         <div className="w-10 h-10 rounded-full bg-[#1B3022] flex items-center justify-center text-white font-bold text-sm">A</div>
                                         <div>
                                             <span className="block text-sm font-bold text-[#1B3022]">Amelia K.</span>
-                                            <span className="text-xs text-slate-400">Germany • Omo Valley Tribes</span>
+                                            <span className="text-xs text-slate-400">Germany � Omo Valley Tribes</span>
                                         </div>
                                     </div>
                                 </div>
@@ -925,7 +925,7 @@ export default function HomePage() {
                                 <div className="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl">
                                     <Image
                                         src="/IMG-20230128-WA0030.jpg"
-                                        alt="Mekuanent, Lead Tour Guide"
+                                    alt="Mekuanint Asnake, Founder and Lead Guide"
                                         fill
                                         sizes="(max-width: 768px) 100vw, 50vw"
                                         style={{ objectFit: 'cover', objectPosition: 'center top' }}
@@ -933,29 +933,68 @@ export default function HomePage() {
                                     />
                                 </div>
                                 <div className="absolute -bottom-6 -right-6 bg-[#1B3022] p-8 rounded-3xl text-white shadow-xl hidden lg:block max-w-xs">
-                                    <p className="font-serif italic text-lg mb-2">&quot;Ethiopia is not a destination you visit; it is a story you enter.&quot;</p>
-                                    <span className="text-[#C5A059] font-bold text-xs uppercase tracking-widest">Mekuanent, Lead Explorer</span>
+                                    <p className="font-serif italic text-lg mb-2">&quot;Discover Ethiopia. Experience Its Soul.&quot;</p>
+                                <span className="text-[#C5A059] font-bold text-xs uppercase tracking-widest">Mekuanint Asnake, Founder &amp; Lead Guide</span>
                                 </div>
                             </div>
                             <div>
-                                <span className="text-[#C5A059] font-bold uppercase tracking-widest text-sm mb-4 block">Meet Your Host</span>
-                                <h2 className="text-4xl md:text-5xl font-serif mb-8">Guided by Heritage</h2>
+                                <span className="text-[#C5A059] font-bold uppercase tracking-widest text-sm mb-4 block">Our Story � Rooted in Lalibela</span>
+                                <h2 className="text-4xl md:text-5xl font-serif mb-8">Meet Mekuanint Asnake</h2>
                                 <p className="text-slate-600 leading-relaxed mb-6">
-                                    <b>Mekuanent</b>, our lead guide and founder, has spent over 15 years navigating the rugged plateaus and ancient pathways of Ethiopia. Born in the shadows of Lalibela’s rock-hewn churches, his connection to this land is ancestral.
+                                    <b>Mekuanint Asnake</b>, the founder and lead guide of Iconic Ethiopia Tours, was born and raised in Lalibela — a place where history, faith, culture, and extraordinary human achievement are carved into living rock. Growing up surrounded by this heritage gave him a deep appreciation for Ethiopia&apos;s history, culture, and traditions.
+                                </p>
+                                <p className="text-slate-600 leading-relaxed mb-6">
+                                    With the highest level of tourism education, professional certification, and a tour guide licence issued by the Ministry of Tourism, Mekuanint brings more than eight years of hands-on experience guiding travelers and organizing tours across Ethiopia.
                                 </p>
                                 <p className="text-slate-600 leading-relaxed mb-8">
-                                    With a deep background in archaeology and local history, Mekuanent specializes in creating private, low-impact journeys that bridge the gap between traveler and local culture.
+                                    For Mekuanint, guiding has never been simply about taking people from one place to another. It is about bringing history to life, sharing the stories behind the destinations, creating meaningful connections, and helping visitors experience Ethiopia beyond what they find in guidebooks.
                                 </p>
                                 <div className="flex gap-8">
                                     <div>
-                                        <span className="block text-3xl font-serif text-[#1B3022]">15+</span>
+                                        <span className="block text-3xl font-serif text-[#1B3022]">8+</span>
                                         <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Years Experience</span>
                                     </div>
                                     <div>
-                                        <span className="block text-3xl font-serif text-[#1B3022]">500+</span>
-                                        <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Private Tours</span>
+                                        <span className="block text-3xl font-serif text-[#1B3022]">Ministry</span>
+                                        <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">of Tourism Certified</span>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+
+                        {/* More Than a Tour */}
+                        <div className="mb-20 rounded-[40px] p-12 md:p-16" style={{ background: 'linear-gradient(135deg, #1B3022 0%, #2d4a35 100%)' }}>
+                            <div className="max-w-3xl mx-auto text-center">
+                                <span className="text-[#C5A059] font-bold uppercase tracking-widest text-sm mb-4 block">More Than a Tour</span>
+                                <h2 className="text-3xl md:text-4xl font-serif text-white mb-8">A Personal Experience</h2>
+                                <p className="text-stone-300 leading-relaxed mb-5">We understand that no two travelers are alike. Some come searching for ancient history, others for spectacular landscapes, cultural encounters, photography, adventure, or simply the joy of discovering somewhere new. That is why we believe every journey deserves personal attention.</p>
+                                <p className="text-stone-300 leading-relaxed mb-5">We are known for efficient, carefully organized, and tailor-made travel planning. We take the time to understand your interests, respect your preferences, and pay attention to the little details that make a big difference.</p>
+                                <p className="text-stone-300 leading-relaxed">We welcome our travelers not simply as clients, but as guests and friends — with warmth, honesty, and genuine care. From your first inquiry to your final farewell, we want you to feel that someone genuinely cares about your experience.</p>
+                            </div>
+                        </div>
+
+                        {/* Why the Name */}
+                        <div className="mb-20 max-w-3xl mx-auto text-center">
+                            <span className="text-[#C5A059] font-bold uppercase tracking-widest text-sm mb-4 block">Our Name</span>
+                            <h2 className="text-3xl md:text-4xl font-serif mb-6" style={{ color: 'var(--green-deep)' }}>Why Iconic Ethiopia Tours?</h2>
+                            <div className="gold-divider"></div>
+                            <p className="text-slate-600 leading-relaxed mt-6 mb-5">Ethiopia is home to extraordinary places recognized around the world: the rock-hewn churches of Lalibela, the ancient kingdom of Aksum, the castles of Gondar, the breathtaking Simien Mountains, and the extraordinary landscapes of the Danakil Depression. These are the icons that tell the story of a remarkable country.</p>
+                            <p className="text-slate-600 leading-relaxed mb-5">But we believe the true icons of Ethiopia are not only its monuments and landscapes. They are also its people, hospitality, traditions, resilience, and the countless stories that make this country unique.</p>
+                            <p className="text-slate-600 leading-relaxed mb-8">We want every traveler to create their own iconic moments: watching the sunrise over the mountains, sharing coffee with a local family, experiencing a traditional celebration, or simply feeling welcomed somewhere far from home.</p>
+                            <p className="font-serif text-lg text-[#1B3022] font-semibold">Iconic Ethiopia Tours brings these two meanings together — the iconic wonders of Ethiopia and the unforgettable personal experiences created along the journey.</p>
+                        </div>
+
+                        {/* Our Promise */}
+                        <div className="mb-20 rounded-[40px] p-12 md:p-16 border border-stone-200 bg-white">
+                            <div className="max-w-3xl mx-auto text-center">
+                                <span className="text-[#C5A059] font-bold uppercase tracking-widest text-sm mb-4 block">Our Promise</span>
+                                <h2 className="text-3xl md:text-4xl font-serif mb-6" style={{ color: 'var(--green-deep)' }}>What We Commit to You</h2>
+                                <div className="gold-divider"></div>
+                                <p className="text-slate-600 leading-relaxed mt-6 mb-5">We believe the best journeys are built on trust, genuine hospitality, thoughtful planning, and a deep understanding of the places we explore. Our promise is simple: to listen to you, understand your interests, take care of the details, and share Ethiopia with the warmth and knowledge it deserves.</p>
+                                <p className="text-slate-600 leading-relaxed mb-5">Whether you are traveling alone, with family, as a couple, or with a group of friends, we are committed to making your experience personal, comfortable, and memorable.</p>
+                                <p className="text-slate-600 leading-relaxed mb-8">When your journey comes to an end, we hope you leave with more than wonderful photographs — with friendships, stories, meaningful encounters, and memories that stay with you long after you return home.</p>
+                                <p className="font-serif text-2xl text-[#1B3022] font-bold mb-3">Come as a traveler. Leave as a friend.</p>
+                                <p className="text-[#C5A059] font-bold uppercase tracking-widest text-sm">Welcome to Ethiopia. Welcome to Iconic Ethiopia Tours.</p>
                             </div>
                         </div>
 
@@ -971,7 +1010,7 @@ export default function HomePage() {
                                         <span className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(197,160,89,0.12)' }}>
                                             <i className="fas fa-envelope" style={{ color: 'var(--gold)' }}></i>
                                         </span>
-                                        <a href="mailto:expeditions@rohatours.com" className="hover:text-[#C5A059] transition">expeditions@rohatours.com</a>
+                                        <a href="mailto:info@iconicethiopiatour.com" className="hover:text-[#C5A059] transition">info@iconicethiopiatour.com</a>
                                     </li>
                                     <li className="flex items-center gap-3 text-sm text-slate-600">
                                         <span className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(197,160,89,0.12)' }}>
@@ -1139,7 +1178,7 @@ export default function HomePage() {
                             <span className="section-label block mb-3">Celebrate Ethiopia</span>
                             <h2 className="text-4xl md:text-5xl font-serif mb-3" style={{ color: 'var(--green-deep)' }}>Sacred Festivals</h2>
                             <div className="gold-divider"></div>
-                            <p className="text-slate-500 max-w-2xl mx-auto mt-4">Witness Ethiopia&apos;s ancient living traditions — ceremonies unchanged for over a thousand years.</p>
+                            <p className="text-slate-500 max-w-2xl mx-auto mt-4">Witness Ethiopia&apos;s ancient living traditions � ceremonies unchanged for over a thousand years.</p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -1233,9 +1272,9 @@ export default function HomePage() {
                                     {trips.map((trip, idx) => (
                                         <div key={idx} className="bg-white p-6 rounded-2xl shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left border border-stone-200">
                                             <div>
-                                                <h3 className="font-serif text-xl text-[#1B3022] mb-1">{trip.package || '—'}</h3>
-                                                <p className="text-sm text-slate-500 mb-1">Name: {trip.customerName || '—'}</p>
-                                                <p className="text-sm text-slate-500 mb-1">Email: {trip.customerEmail || '—'}</p>
+                                                <h3 className="font-serif text-xl text-[#1B3022] mb-1">{trip.package || '�'}</h3>
+                                                <p className="text-sm text-slate-500 mb-1">Name: {trip.customerName || '�'}</p>
+                                                <p className="text-sm text-slate-500 mb-1">Email: {trip.customerEmail || '�'}</p>
                                                 {trip.customerPhone && <p className="text-sm text-slate-500 mb-1">Phone: {trip.customerPhone}</p>}
                                                 {trip.travelDate && <p className="text-sm text-slate-500 mb-1">Travel Date: {trip.travelDate}</p>}
                                                 <p className="text-sm text-slate-500">Travelers: {trip.travelerCount || 1}</p>
@@ -1367,7 +1406,7 @@ export default function HomePage() {
                                                 >
                                                     <span className="text-xl">{pkg.icon}</span>
                                                     <span className="text-xs font-bold text-[#1B3022] leading-tight">{pkg.key}</span>
-                                                    <span className="text-[10px] text-slate-400">{pkg.tag.split('•')[0].trim()}</span>
+                                                    <span className="text-[10px] text-slate-400">{pkg.tag.split('�')[0].trim()}</span>
                                                 </button>
                                             ))}
                                         </div>
@@ -1433,9 +1472,9 @@ export default function HomePage() {
                         <div className="gold-divider" style={{ margin: '0 0 2rem 0' }}></div>
                         <div className="prose text-slate-600 space-y-6 text-sm leading-relaxed">
                             <p><strong>Last updated:</strong> April 2026</p>
-                            <p>Iconic Ethiopia Tours (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects personal information you provide when making a booking or sending a message — including your name, email address, phone number, and travel preferences. This information is used solely to process your booking and communicate with you about your trip.</p>
+                            <p>Iconic Ethiopia Tours (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects personal information you provide when making a booking or sending a message � including your name, email address, phone number, and travel preferences. This information is used solely to process your booking and communicate with you about your trip.</p>
                             <p>We do not sell, trade, or share your personal data with third parties except as necessary to deliver our services (e.g., local guides, accommodation partners). All data is stored securely in our database and is accessible only to authorized Iconic Ethiopia Tours staff.</p>
-                            <p>You may request deletion of your data at any time by contacting us at <a href="mailto:expeditions@rohatours.com" className="text-[#C5A059] hover:underline">expeditions@rohatours.com</a>.</p>
+                            <p>You may request deletion of your data at any time by contacting us at <a href="mailto:info@iconicethiopiatour.com" className="text-[#C5A059] hover:underline">info@iconicethiopiatour.com</a>.</p>
                             <p>By using this website, you consent to this privacy policy.</p>
                         </div>
                     </div>
@@ -1451,7 +1490,7 @@ export default function HomePage() {
                             <p><strong>Last updated:</strong> April 2026</p>
                             <p>By submitting a booking request through this website, you agree to be contacted by Iconic Ethiopia Tours regarding your inquiry. A booking is not confirmed until you receive written confirmation from our team.</p>
                             <p>All itineraries are subject to change due to weather, safety conditions, or circumstances beyond our control. Iconic Ethiopia Tours will make every effort to provide alternative arrangements of equal value.</p>
-                            <p>Cancellations must be communicated in writing to <a href="mailto:expeditions@rohatours.com" className="text-[#C5A059] hover:underline">expeditions@rohatours.com</a>. Cancellation terms will be outlined in your booking confirmation.</p>
+                            <p>Cancellations must be communicated in writing to <a href="mailto:info@iconicethiopiatour.com" className="text-[#C5A059] hover:underline">info@iconicethiopiatour.com</a>. Cancellation terms will be outlined in your booking confirmation.</p>
                             <p>Iconic Ethiopia Tours is not liable for any loss, injury, or damage sustained during a tour. Travelers are advised to obtain comprehensive travel insurance prior to departure.</p>
                             <p>These terms are governed by the laws of the Federal Democratic Republic of Ethiopia.</p>
                         </div>
@@ -1674,7 +1713,7 @@ export default function HomePage() {
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <i className="fas fa-envelope text-[#C5A059]"></i>
-                                    <a href="mailto:expeditions@rohatours.com" className="hover:text-white transition">expeditions@rohatours.com</a>
+                                    <a href="mailto:info@iconicethiopiatour.com" className="hover:text-white transition">info@iconicethiopiatour.com</a>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <i className="fas fa-phone-alt text-[#C5A059]"></i>
@@ -1745,7 +1784,7 @@ export default function HomePage() {
 
                     {/* Bottom Bar */}
                     <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-                        <p className="text-xs text-slate-500 uppercase tracking-[0.2em]">© {new Date().getFullYear()} Iconic Ethiopia Tours Private Ltd.</p>
+                        <p className="text-xs text-slate-500 uppercase tracking-[0.2em]">� {new Date().getFullYear()} Iconic Ethiopia Tours Private Ltd.</p>
                         <div className="flex gap-4 text-xs uppercase tracking-widest text-slate-500">
                             <a href="#privacy" className="hover:text-white transition">Privacy Policy</a>
                             <a href="#terms" className="hover:text-white transition">Terms &amp; Conditions</a>
